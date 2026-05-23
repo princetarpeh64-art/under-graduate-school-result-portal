@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta name="viewport"
+  content="width=device-width, initial-scale=1.0">
+
+  <title>
+    Multiple School Result Checker
+  </title>
+
+  <link rel="stylesheet" href="style.css">
+
+  <script src="https://cdn.jsdelivr.net/npm/qrcode/build/qrcode.min.js"></script>
+
+</head>
+
+<body>
+
+  <!-- LOGIN PAGE -->
+
+  <div class="login-page" id="loginPage">
+
+    <div class="login-card">
+
+      <img
+        src="https://lh3.googleusercontent.com/d/1SICRODE_n30rWMChTPnaeqeTO4Jaz2uJ"
+        class="owner-photo"
+      >
+
+      <h2>
+        MULTIPLE SCHOOL RESULT CHECKER
+      </h2>
+
+      <!-- SCHOOL SELECT -->
+
+      <select id="schoolSelect">
+
+        <option value="">
+          SELECT SCHOOL
+        </option>
+
+      </select>
+
+      <!-- STUDENT ID -->
+
+      <input
+        type="text"
+        id="studentId"
+        placeholder="Enter Student ID"
+      >
+
+      <!-- PASSWORD -->
+
+      <input
+        type="password"
+        id="studentPassword"
+        placeholder="Enter Password"
+      >
+
+      <!-- LOGIN -->
+
+      <button onclick="loginStudent()">
+        CHECK RESULT
+      </button>
+
+      <!-- ADMIN -->
+
+      <button
+        onclick="openAdmin()"
+        class="admin-btn"
+      >
+        SCHOOL ADMIN PANEL
+      </button>
+<!-- HELPER PANEL -->
+
+<button
+  onclick="openHelperPanel()"
+  class="helper-btn"
+>
+  HELPER ENTRY PANEL
+</button>
+
+      <p id="loginError"></p>
+
+    </div>
+
+  </div>
+
+  <!-- RESULT PAGE -->
+
+  <div class="result-page hidden" id="resultPage">
+
+    <div class="report-card result-card">
+
+      <!-- WATERMARK -->
+
+      <div
+        class="watermark"
+        id="watermark"
+      ></div>
+
+      <!-- HEADER -->
+
+      <div class="header">
+
+        <img
+          id="schoolLogo"
+          class="school-logo"
+        >
+
+        <div class="school-details">
+
+          <h1 id="schoolName"></h1>
+
+          <p id="schoolAddress"></p>
+
+
+          <h2 id="divisionTitle"></h2>
+
+          <div class="semester-title">
+
+            <span id="resultTitle"></span>
+
+          </div>
+
+        </div>
+
+        <img
+          id="studentPhoto"
+          class="student-photo"
+        >
+
+      </div>
+
+      <!-- STUDENT INFO -->
+
+      <div class="student-info-grid">
+
+        <div>
+          <strong>NAME:</strong>
+          <span id="studentName"></span>
+        </div>
+
+        <div>
+          <strong>ID:</strong>
+          <span id="studentIDDisplay"></span>
+        </div>
+
+        <div>
+          <strong>CLASS:</strong>
+          <span id="studentClass"></span>
+        </div>
+
+        <div>
+          <strong>RANK:</strong>
+          <span id="studentRank"></span>
+        </div>
+
+        <div>
+          <strong>YEAR:</strong>
+          <span id="academicYear"></span>
+        </div>
+
+      </div>
+
+      <!-- TABLE -->
+
+      <div class="table-wrapper">
+
+        <table id="resultTable"></table>
+
+      </div>
+
+      <!-- LOWER SECTION -->
+
+      <div class="bottom-section">
+
+        <!-- SUMMARY -->
+
+        <div class="summary-box">
+
+          <h3>SUMMARY</h3>
+
+          <div id="summaryContent"></div>
+
+        </div>
+
+        <!-- QR -->
+
+        <div class="qr-box">
+
+          <h3>
+            QR VERIFICATION
+          </h3>
+
+          <canvas id="qrcode"></canvas>
+
+        </div>
+
+        <!-- GRADING -->
+
+        <div class="grading-box">
+
+          <h3>GRADING</h3>
+
+          <div id="gradingSystem">
+
+            <p>90 - 100 = EXCELLENT</p>
+
+            <br>
+
+            <p>80 - 89 = VERY GOOD</p>
+
+            <br>
+
+            <p>70 - 79 = GOOD</p>
+
+            <br>
+
+            <p>0 - 69 = FAIL</p>
+
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- FOOTER -->
+
+      <div class="footer-section">
+
+        <div>
+
+          <h4>SPONSOR</h4>
+
+          <p id="sponsorName"></p>
+
+        </div>
+
+        <div>
+
+          <h4>PRINCIPAL</h4>
+
+          <p id="principalName"></p>
+
+        </div>
+
+        <div>
+
+          <h4>FOUNDED</h4>
+
+          <p id="foundedYear"></p>
+
+        </div>
+
+      </div>
+
+      <!-- MOTTO -->
+
+      <div class="motto-box">
+
+        <h3>MOTTO</h3>
+
+        <p id="schoolMotto"></p>
+
+      </div>
+
+      <!-- BUTTONS -->
+
+      <div class="button-section">
+
+        <button
+          onclick="window.print()"
+          class="print-btn"
+        >
+          PRINT RESULT
+        </button>
+
+        <button
+          onclick="location.reload()"
+          class="back-btn"
+        >
+          CHECK ANOTHER RESULT
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <script src="script.js"></script>
+
+</body>
+</html>
